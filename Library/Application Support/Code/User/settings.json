@@ -575,6 +575,5 @@
   "files.trimFinalNewlines": true,
   "latex-workshop.formatting.latex": "tex-fmt",
   "C_Cpp.clang_format_path": "/opt/homebrew/bin/clang-format",
-  "claudeCode.hideOnboarding": true,
-  "python.defaultInterpreterPath": "/Users/amy/.venv"
+  "claudeCode.hideOnboarding": true
 }

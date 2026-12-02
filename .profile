@@ -336,7 +336,17 @@ if $INTERACTIVE; then
 
     # Finally setup ls to ensure we override any aliases, like from prezto.
     if command gls >/dev/null 2>&1; then
-        alias ls='gls -hF --color=auto --hyperlink=auto '
+        # GNU ls writes file://<hostname>/path links, which Ghostty 1.4 blocks
+        # (ghostty-org/ghostty#14368). Rewrite them to file:///path on a tty.
+        _gls_hyperlinked() {
+            if [ -t 1 ]; then
+                gls -hF --color=always --hyperlink=always -C -w "${COLUMNS:-$(tput cols)}" "$@" \
+                    | sed "s|file://$(hostname)/|file:///|g"
+            else
+                gls -hF --color=auto "$@"
+            fi
+        }
+        alias ls='_gls_hyperlinked '
         alias ll='ls -l '
     else
         alias ls='ls -hF --color=auto '
